@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gxmax | IPTV Premium</title>
+    <link rel="icon" href="https://gxmax.cc/wp-content/uploads/2026/01/cropped-Icono-pequeno-del-Sitio-Blanco-32x32.png" sizes="32x32" />
+    <link rel="icon" href="https://gxmax.cc/wp-content/uploads/2026/01/cropped-Icono-pequeno-del-Sitio-Blanco-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="https://gxmax.cc/wp-content/uploads/2026/01/cropped-Icono-pequeno-del-Sitio-Blanco-180x180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: #020202;
+            color: #f8fafc;
+            --brand: #9EF01A;
+            --brand-dark: #0f3d04;
+            --bg-panel: rgba(255,255,255,.05);
+            --border-panel: rgba(56,189,248,.22);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100%;
+            background-color: #000;
+            background-image:
+                radial-gradient(circle at 20% 8%, rgba(255,255,255,.08), transparent 4%),
+                radial-gradient(circle at 82% 12%, rgba(56,189,248,.08), transparent 5%),
+                radial-gradient(circle at 50% 75%, rgba(255,255,255,.03), transparent 18%),
+                radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 60px 60px;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        header { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,.88); border-bottom: 1px solid rgba(158,240,26,.12); backdrop-filter: blur(12px); }
+        .nav { max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .nav-logo { display: flex; align-items: center; gap: 14px; }
+        .nav-logo img { width: 150px; height: auto; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,.82); font-weight: 500; transition: color .2s ease; }
+        .nav-links a:hover { color: #fff; }
+        .nav-actions a { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), #6cc20c); color: #000; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease; }
+        .nav-actions a:hover { transform: translateY(-1px); box-shadow: 0 20px 45px rgba(158,240,26,.24); }
+        .hero { padding: 108px 24px 70px; background: radial-gradient(circle at top, rgba(255,255,255,.02), transparent 24%), radial-gradient(circle at 15% 17%, rgba(56,189,248,.08), transparent 8%), #000; }
+        .hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); gap: 40px; align-items: center; }
+        .hero-copy { max-width: 640px; }
+        .hero-copy h1 { margin: 0; font-size: clamp(3rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+        .hero-copy .highlight { color: var(--brand); }
+        .hero-copy p { margin: 24px 0 0; font-size: 1.05rem; line-height: 1.9; color: rgba(248,250,252,.8); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 36px; justify-content: flex-start; }
+        .hero-actions .btn { padding: 18px 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .btn-primary { background: linear-gradient(135deg, var(--brand), #77d329, #4f9d02); color: #000; box-shadow: 0 20px 50px rgba(158,240,26,.22); }
+        .btn-secondary { background: rgba(255,255,255,.12); border: 1px solid rgba(158,240,26,.25); color: #f8fafc; }
+        .hero-actions .btn:hover, .buy-links .btn:hover { transform: translateY(-2px); }
+        .buy-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px auto 0; justify-content: center; }
+        .buy-links .btn { padding: 16px 24px; min-width: 220px; }
+        .hero-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 46px; }
+        .hero-meta .meta-card { padding: 24px; border-radius: 24px; background: var(--bg-panel); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+        .meta-card strong { display: block; font-size: 2.2rem; color: var(--brand); margin-bottom: 10px; }
+        .meta-card span { font-size: .95rem; color: rgba(248,250,252,.76); text-transform: uppercase; letter-spacing: .14em; }
+        .hero-visual { display: grid; place-items: center; }
+        .hero-visual .hero-image { border-radius: 34px; padding: 24px; background: linear-gradient(180deg, rgba(158,240,26,.12), rgba(255,255,255,.04)); box-shadow: 0 45px 120px rgba(0,0,0,.26); }
+        .hero-visual .hero-image img { border-radius: 28px; }
+        .section-block { padding: 90px 24px; }
+        .section-title { max-width: 740px; margin: 0 auto 40px; text-align: center; }
+        .section-title h2 { margin: 0; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 800; letter-spacing: -.04em; }
+        .section-title p { margin: 18px auto 0; max-width: 700px; color: rgba(248,250,252,.7); line-height: 1.85; }
+        .plans-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 34px; }
+        .plan-card {
+            position: relative;
+            padding: 34px 30px 28px;
+            border-radius: 32px;
+            background: rgba(255,255,255,.02);
+            border: 1px solid rgba(56,189,248,.36);
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(56,189,248,.12);
+            backdrop-filter: blur(18px);
+        }
+        .plan-card:hover {
+            box-shadow: 0 0 70px rgba(56,189,248,.25);
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: transparent;
+            pointer-events: none;
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(56,189,248,.18), transparent 20%), radial-gradient(circle at bottom right, rgba(255,255,255,.08), transparent 20%);
+            opacity: .96;
+            pointer-events: none;
+        }
+        .plan-card .card-inner { position: relative; z-index: 1; }
+        .plan-card h3 { margin: 0 0 10px; font-size: 1.9rem; font-weight: 800; }
+        .plan-card .price { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 18px; }
+        .plan-card .price .amount { font-size: 3rem; font-weight: 900; color: var(--brand); line-height: 1; }
+        .plan-card .price .currency { font-size: 1.2rem; color: #f8fafc; }
+        .plan-card .plan-note { color: rgba(248,250,252,.72); margin-bottom: 22px; font-size: .95rem; }
+        .plan-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; color: rgba(248,250,252,.84); }
+        .plan-card li { display: flex; align-items: flex-start; gap: 12px; }
+        .plan-card li::before { content: '✓'; color: var(--brand); margin-top: 2px; font-weight: 700; }
+        .plan-card .plan-button { margin-top: 28px; display: inline-flex; width: 100%; justify-content: center; padding: 16px 22px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), #6cc20c); color: #000; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; transition: transform .2s ease, box-shadow .2s ease; }
+        .plan-card .plan-button:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(158,240,26,.22); }
+        .plan-card small { display: block; margin-top: 14px; color: rgba(248,250,252,.65); }
+        .brand-panel { padding: 40px 24px 120px; }
+        .brand-panel .brand-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px; align-items: center; justify-items: center; }
+        .brand-panel .brand-item { display: flex; align-items: center; justify-content: center; min-height: 80px; width: 100%; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+        .brand-panel .brand-item img { max-height: 42px; filter: brightness(1.05); }
+        footer { padding: 28px 24px 40px; text-align: center; color: rgba(248,250,252,.62); font-size: .95rem; }
+        .whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 999px; background: linear-gradient(135deg, rgba(158,240,26,.96), rgba(83,145,10,.98)); color: #000; box-shadow: 0 24px 70px rgba(0,0,0,.3); font-weight: 800; }
+        .whatsapp-float img { width: 22px; height: 22px; }
+        .hero { position: relative; overflow: hidden; }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: none;
+            pointer-events: none;
+            animation: none;
+        }
+        .hero-copy h1 { animation: none; }
+        .hero-visual { position: relative; z-index: 1; }
+        .hero-image { animation: none; }
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: -18px;
+            border-radius: 38px;
+            background: radial-gradient(circle, rgba(158,240,26,.18), transparent 55%);
+            filter: blur(32px);
+            opacity: .55;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-image img { position: relative; z-index: 1; }
+        .plan-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+        .plan-card:hover { transform: translateY(-16px); box-shadow: 0 45px 120px rgba(158,240,26,.3); border-color: rgba(158,240,26,.25); }
+        .plan-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(158,240,26,.09), transparent 30%);
+            opacity: .8;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            z-index: 0;
+        }
+        .plan-card .card-inner { position: relative; z-index: 1; }
+        .buy-links .btn { animation: none; }
+        @keyframes heroGlow { }
+        @keyframes textPulse { }
+        @keyframes driftFloat { }
+        @keyframes pulseButton { }
+        @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } .nav { flex-wrap: wrap; justify-content: center; } }
+        @media (max-width: 760px) { .hero { padding-top: 70px; } .hero-meta { grid-template-columns: 1fr; } .brand-panel .brand-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 540px) { .nav-links { justify-content: center; } .plan-card { padding: 26px 20px; } .nav-actions a { width: 100%; justify-content: center; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a class="nav-logo" href="#">
+                <img src="https://gxmax.cc/wp-content/uploads/2023/12/Logo-Gxmax-300x104.png" alt="Gxmax">
+            </a>
+            <nav class="nav-links">
+                <a href="#">Inicio</a>
+                <a href="#pricing">Planes</a>
+                <a href="#descargar">Descargar</a>
+                <a href="#reventa">Reventa</a>
+                <a href="#contact">Contacto</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="https://wa.me/51904016110?text=Hola%20quiero%20informacion%20sobre%20GXMAX%20IPTV" target="_blank">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <h1>Lo mejor de la TV en una <span class="highlight">sola aplicación</span></h1>
+                    <p>Disfruta canales en vivo, películas y series desde cualquier dispositivo. Explora una extensa biblioteca de contenido bajo demanda, pensada para ofrecer una experiencia estable, rápida y sin interrupciones.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-secondary" href="#pricing">VER PLANES</a>
+                    </div>
+                    <div class="hero-meta">
+                        <div class="meta-card"><strong>+3K</strong><span>Clientes felices</span></div>
+                        <div class="meta-card"><strong>+1K</strong><span>Canales disponibles</span></div>
+                        <div class="meta-card"><strong>54K</strong><span>Películas y series</span></div>
+                        <div class="meta-card"><strong>99.9%</strong><span>Uptime del servidor</span></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image">
+                        <img src="https://gxmax.cc/wp-content/uploads/2026/01/Tv-Gxmax.png" alt="Gxmax IPTV" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section-block" id="pricing">
+            <div class="section-title">
+                <h2>Elige tu <span class="highlight">Plan IPTV</span></h2>
+                <p>Con tarifas de FlujoTV y atención por WhatsApp al instante. Selecciona el plan que necesitas y recibe tu acceso en menos de 10 minutos.</p>
+            </div>
+            <div class="buy-links">
+                <a class="btn btn-primary" href="https://wa.me/51904016110?text=Hola%2C%20quiero%20comprar%20GXMAX%20IPTV%20en%20Soles%20o%20USD.%20Por%20favor%20env%C3%ADame%20el%20acceso." target="_blank">COMPRAR GXMAX IPTV AQUÍ</a>
+            </div>
+            <div class="plans-grid">
+                <article class="plan-card">
+                    <div class="card-inner">
+                        <h3>1 Mes</h3>
+                        <div class="price"><span class="currency">S/.</span><span class="amount">15</span></div>
+                        <div class="plan-note">3 dispositivos simultáneos</div>
+                        <ul>
+                            <li>1 dispositivo</li>
+                            <li>+1.000 canales</li>
+                            <li>+75.000 VOD</li>
+                            <li>Tecnología anti-freeze</li>
+                            <li>99.9% uptime</li>
+                            <li>Soporte 24/7</li>
+                        </ul>
+                        <a class="plan-button" href="https://wa.me/51904016110?text=Hola%20quiero%20comprar%20el%20plan%201%20Mes%20de%20GXMAX%20IPTV" target="_blank">Comprar</a>
+                        <small>Ready within 5-7mins</small>
+                    </div>
+                </article>
+                <article class="plan-card">
+                    <div class="card-inner">
+                        <h3>3 Meses</h3>
+                        <div class="price"><span class="currency">S/.</span><span class="amount">45</span></div>
+                        <div class="plan-note">3 dispositivos simultáneos</div>
+                        <ul>
+                            <li>1 dispositivo</li>
+                            <li>+1.000 canales</li>
+                            <li>+75.000 VOD</li>
+                            <li>Tecnología anti-freeze</li>
+                            <li>99.9% uptime</li>
+                            <li>Soporte 24/7</li>
+                        </ul>
+                        <a class="plan-button" href="https://wa.me/51904016110?text=Hola%20quiero%20comprar%20el%20plan%203%20Meses%20de%20GXMAX%20IPTV" target="_blank">Comprar</a>
+                        <small>Ready within 5-7mins</small>
+                    </div>
+                </article>
+                <article class="plan-card">
+                    <div class="card-inner">
+                        <h3>6+1 Meses</h3>
+                        <div class="price"><span class="currency">S/.</span><span class="amount">90</span></div>
+                        <div class="plan-note">3 dispositivos simultáneos</div>
+                        <ul>
+                            <li>1 dispositivo</li>
+                            <li>+1.000 canales</li>
+                            <li>+75.000 VOD</li>
+                            <li>Tecnología anti-freeze</li>
+                            <li>99.9% uptime</li>
+                            <li>Soporte 24/7</li>
+                        </ul>
+                        <a class="plan-button" href="https://wa.me/51904016110?text=Hola%20quiero%20comprar%20el%20plan%206%2B1%20Meses%20de%20GXMAX%20IPTV" target="_blank">Comprar</a>
+                        <small>Ready within 5-7mins</small>
+                    </div>
+                </article>
+                <article class="plan-card">
+                    <div class="card-inner">
+                        <h3>12+2 Meses</h3>
+                        <div class="price"><span class="currency">S/.</span><span class="amount">180</span></div>
+                        <div class="plan-note">3 dispositivos simultáneos</div>
+                        <ul>
+                            <li>1 dispositivo</li>
+                            <li>+1.000 canales</li>
+                            <li>+75.000 VOD</li>
+                            <li>Tecnología anti-freeze</li>
+                            <li>99.9% uptime</li>
+                            <li>Soporte 24/7</li>
+                        </ul>
+                        <a class="plan-button" href="https://wa.me/51904016110?text=Hola%20quiero%20comprar%20el%20plan%2012%2B2%20Meses%20de%20GXMAX%20IPTV" target="_blank">Comprar</a>
+                        <small>Ready within 5-7mins</small>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="brand-panel">
+            <div class="brand-grid">
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item05-150x46-1-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item06-150x46-1-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item08-150x46-1-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item09-150x46-1-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item10-150x46-1-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item11-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item12-2.webp" alt="Brand"></div>
+                <div class="brand-item"><img src="https://gxmax.cc/wp-content/uploads/2023/12/brand_item14-2.webp" alt="Brand"></div>
+            </div>
+        </section>
+    </main>
+    <footer id="contact">
+        ¿Dudas? Contáctanos por WhatsApp: <a href="https://wa.me/51904016110?text=Hola%20quiero%20informaci%C3%B3n%20sobre%20GXMAX%20IPTV" target="_blank">+51 904 016 110</a>
+    </footer>
+    <a class="whatsapp-float" href="https://wa.me/51904016110?text=Hola%20quiero%20comprar%20GXMAX%20IPTV" target="_blank">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/whatsapp.svg" alt="WhatsApp">
+        WhatsApp
+    </a>
+    <a href="index.html" style="position: fixed; right: 24px; bottom: 100px; z-index: 99; background: linear-gradient(135deg, #ff6b00, #ff8800); color: #000; font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 999px; box-shadow: 0 10px 30px rgba(255,107,0,0.4); display: flex; align-items: center; gap: 8px; text-decoration: none; transition: transform 0.2s ease;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="13" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+        FLUJO TV AQUÍ
+    </a>
+</body>
+</html>
